@@ -1,0 +1,21 @@
+<%% if notice %>
+  <div class="alert alert-success"><%%= notice %></div>
+<%% end %>
+
+<%% content_for :title, "<%= human_name.pluralize %>" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0"><%= human_name.pluralize %></h1>
+  <%%= link_to "New <%= human_name.downcase %>", <%= new_helper(type: :path) %>, class: "btn btn-primary" %>
+</div>
+
+<div id="<%= plural_table_name %>">
+  <%% @<%= plural_table_name %>.each do |<%= singular_table_name %>| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <%%= render <%= singular_table_name %> %>
+        <%%= link_to "Show this <%= human_name.downcase %>", <%= model_resource_name(singular_table_name) %> %>
+      </div>
+    </div>
+  <%% end %>
+</div>

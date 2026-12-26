@@ -1,0 +1,21 @@
+<% if notice %>
+  <div class="alert alert-success"><%= notice %></div>
+<% end %>
+
+<% content_for :title, "Users" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Users</h1>
+  <%= link_to "New user", new_user_path, class: "btn btn-primary" %>
+</div>
+
+<div id="users">
+  <% @users.each do |user| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <%= render user %>
+        <%= link_to "Show this user", user %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,25 @@
+<%= form_with(model: micropost) do |form| %>
+  <% if micropost.errors.any? %>
+    <div class="alert alert-danger">
+      <h2 class="h5"><%= pluralize(micropost.errors.count, "error") %> prohibited this micropost from being saved:</h2>
+
+      <ul class="mb-0">
+        <% micropost.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :content, class: "form-label" %>
+    <%= form.textarea :content, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :user_id, class: "form-label" %>
+    <%= form.number_field :user_id, class: "form-control" %>
+  </div>
+
+  <%= form.button class: "btn btn-primary" %>
+<% end %>

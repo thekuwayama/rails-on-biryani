@@ -1,0 +1,21 @@
+<% if notice %>
+  <div class="alert alert-success"><%= notice %></div>
+<% end %>
+
+<% content_for :title, "Microposts" %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">Microposts</h1>
+  <%= link_to "New micropost", new_micropost_path, class: "btn btn-primary" %>
+</div>
+
+<div id="microposts">
+  <% @microposts.each do |micropost| %>
+    <div class="card mb-3">
+      <div class="card-body">
+        <%= render micropost %>
+        <%= link_to "Show this micropost", micropost %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,9 @@
+<% content_for :title, "New micropost" %>
+
+<h1 class="mb-4">New micropost</h1>
+
+<%= render "form", micropost: @micropost %>
+
+<div class="mt-4">
+  <%= link_to "Back to microposts", microposts_path %>
+</div>
