@@ -7,7 +7,7 @@
 flowchart LR
   browser["ブラウザ"] -->|"HTTP/2 + TLS"| nginx["nginx :4433"]
   nginx -->|"TLS なしの HTTP/2"| biryani["biryani :8888"]
-  biryani --> rails["Rails"]
+  biryani -->|"Rack"| rails["Rails"]
 ```
 
 
