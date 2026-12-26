@@ -27,7 +27,7 @@ flowchart LR
 | [mkcert](https://github.com/FiloSottile/mkcert) | 1.4.4 | `localhost` の証明書を作成 |
 
 
-## 素の Rails から変更
+## 素の Rails アプリに加えた変更
 
 biryani で動かすために必要な変更は次の通りです。
 
