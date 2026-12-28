@@ -29,7 +29,8 @@ flowchart LR
 
 ## 素の Rails アプリに加えた変更
 
-biryani で動かすために必要な変更は次の通りです。
+素の Rails アプリは、そのままでは biryani で動きません。biryani はリクエストを Ractor で処理しますが、Rails と周辺 gem の Ractor 対応がまだ途中のためです。
+そこで、Rack と biryani をつなぐアダプタに加えて、Ractor 対応の不足を補うコードを追加しています。
 
 | ファイル | 変更 | 役割 |
 |---|---|---|
