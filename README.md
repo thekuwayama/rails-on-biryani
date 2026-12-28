@@ -18,9 +18,9 @@ flowchart LR
 | | バージョン | 用途・依存 |
 |---|---|---|
 | Ruby | 4.1.0 | - |
-| Rails | 8.2.0.alpha（main の [`8358db3`](https://github.com/rails/rails/commit/8358db30ebe72d09b6ac878a0f28ef06fb1e1228)） | - |
+| Rails | 8.2.0.alpha [`8358db3`](https://github.com/rails/rails/commit/8358db30ebe72d09b6ac878a0f28ef06fb1e1228)  | - |
 | biryani | 0.0.18 | HTTP/2 サーバー |
-| Rack | main の [`9ea4721`](https://github.com/rack/rack/commit/9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e) | - |
+| Rack | [`9ea4721`](https://github.com/rack/rack/commit/9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e) | - |
 | sqlite3（gem） | 2.11.0（SQLite 3.55.0） | データベース |
 | ractor-dispatch | 0.3.0 | Rails（Active Support）の依存 |
 | nginx | 1.31.8 | biryani は HTTP/2 のみサポート。Web ブラウザは h2c をサポートしていないため、SSL 終端が必要 |
@@ -34,9 +34,12 @@ biryani で動かすために必要な変更は次の通りです。
 | ファイル | 変更 | 役割 |
 |---|---|---|
 | `Gemfile` | 更新 | Rails、Rack、biryani のバージョンを指定 |
-| `lib/rackup/handler/biryani.rb` | 追加 | `bin/rails server -u biryani` で起動可能にする |
-| `lib/rackup/handler/biryani/railtie.rb` | 追加 | biryani で起動したときだけ、設定を Ractor 向けに切り替える |
-| `config/initializers/ractor_*.rb` | 追加 | Ractor に未対応な部分を補う |
+| `lib/rackup/handler/biryani.rb` | 追加 | biryani を Rack のインターフェースで動かすためのアダプタ。biryani のリクエスト・レスポンスと Rack の形式を相互に変換し、`bin/rails server -u biryani` で起動可能にする |
+| `lib/rackup/handler/biryani/railtie.rb` | 追加 | Rails の標準の logger と Solid Cache は Ractor 間で共有できない。Action Cable は WebSocket を必要とするため、biryani で起動したときだけ設定を切り替える必要がある（logger は Ractor 対応のものに変更、キャッシュと Action Cable は無効）。<br /><br />また、アプリは起動時に freeze され、以後は値を書き込めないため、Propshaft と importmap-rails が初回利用時に保存する値を先に作っておく |
+| `config/initializers/ractor_db_dispatch.rb` | 追加 | Rails は全 Ractor の DB 操作を main Ractor の 1 本の Thread で実行するため、同時に書き込むとデッドロックする（[#1](https://github.com/thekuwayama/rails-on-biryani/issues/1)）。DB 接続ごとに Thread を分けて回避する |
+| `config/initializers/ractor_templates.rb` | 追加 | Ractor は別の Ractor が作ったクラスにメソッドを定義できないため、リクエストを処理する Ractor ではテンプレートをコンパイルできない（[rails/rails#58736](https://github.com/rails/rails/issues/58736)）。main Ractor でコンパイルし、結果を全 Ractor で共有する |
+| `config/initializers/ractor_i18n.rb` | 追加 | i18n の設定はクラス変数にあり、main 以外の Ractor から読めない。起動時に設定と翻訳をコピーして freeze し、main 以外の Ractor にはそれを読ませる |
+| `config/initializers/ractor_gems.rb` | 追加 | Active Record は属性メソッドを初回利用時に Mutex を使って定義し、jbuilder と useragent は変更可能なオブジェクトを定数などに持つため、main 以外の Ractor で動かない。起動時に属性メソッドを定義し、オブジェクトを freeze しておく |
 | `nginx/nginx.conf` | 追加 | nginx の設定 |
 
 
