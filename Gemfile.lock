@@ -109,13 +109,6 @@ GIT
       tsort (>= 0.2)
       zeitwerk (~> 2.6)
 
-GIT
-  remote: https://github.com/thekuwayama/biryani.git
-  revision: b9d65cdc9ef317fcc8061d7ae3a85276edac19a9
-  ref: b9d65cd
-  specs:
-    biryani (0.0.17)
-
 GEM
   remote: https://rubygems.org/
   specs:
@@ -128,6 +121,7 @@ GEM
     bcrypt_pbkdf (1.1.2)
     bigdecimal (4.1.4)
     bindex (0.8.1)
+    biryani (0.0.18)
     bootsnap (1.27.1)
       msgpack (~> 1.5)
     brakeman (8.1.1)
@@ -390,7 +384,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
-  biryani!
+  biryani (~> 0.0.18)
   bootsnap (>= 1.24.1)
   brakeman
   bundler-audit
@@ -437,7 +431,7 @@ CHECKSUMS
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
-  biryani (0.0.17)
+  biryani (0.0.18) sha256=b3654e8103c7b2113ea57f4aa10b36b200af698e33afbe13f093c37e3ac4f09b
   bootsnap (1.27.1) sha256=edb8a9b07cec3f0ae9471035a2ec9309abddaa2cbe68d65bf6f2a9701bce4676
   brakeman (8.1.1) sha256=a038d25ef911be910171222d2355e11ff5b5048cc4e2f08e7a4c11eccd4f418a
   builder (3.3.0) sha256=497918d2f9dca528fdca4b88d84e4ef4387256d984b8154e9d5d3fe5a9c8835f

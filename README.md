@@ -19,7 +19,7 @@ flowchart LR
 |---|---|---|
 | Ruby | 4.1.0 | - |
 | Rails | 8.2.0.alpha（main の [`8358db3`](https://github.com/rails/rails/commit/8358db30ebe72d09b6ac878a0f28ef06fb1e1228)） | - |
-| biryani | 0.0.17 より後の main（[`b9d65cd`](https://github.com/thekuwayama/biryani/commit/b9d65cd)） | HTTP/2 サーバー |
+| biryani | 0.0.18 | HTTP/2 サーバー |
 | Rack | main の [`9ea4721`](https://github.com/rack/rack/commit/9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e) | - |
 | sqlite3（gem） | 2.11.0（SQLite 3.55.0） | データベース |
 | ractor-dispatch | 0.3.0 | Rails（Active Support）の依存 |

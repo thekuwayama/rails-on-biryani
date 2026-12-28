@@ -69,5 +69,5 @@ group :test do
 end
 
 # Run on biryani, which handles each request in its own Ractor. rack/ractorize is not released yet.
-gem "biryani", github: "thekuwayama/biryani", ref: "b9d65cd"
+gem "biryani", "~> 0.0.18"
 gem "rack", github: "rack/rack", ref: "9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e"
