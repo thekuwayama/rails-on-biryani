@@ -29,7 +29,9 @@ flowchart LR
 
 ## 素の Rails アプリに加えた変更
 
-素の Rails アプリは、そのままでは biryani で動きません。biryani はリクエストを Ractor で処理しますが、Rails と周辺 gem の Ractor 対応がまだ途中のためです。
+ここでの「素の Rails アプリ」は、`rails new` と `rails generate scaffold` で作った `toy_app` を指します。
+
+このアプリは、そのままでは biryani で動きません。biryani はリクエストを Ractor で処理しますが、Rails と周辺 gem の Ractor 対応がまだ途中のためです。
 そこで、Rack と biryani をつなぐアダプタに加えて、Ractor 対応の不足を補うコードを追加しています。
 
 | ファイル | 変更 | 役割 |
