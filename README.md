@@ -18,7 +18,7 @@ flowchart LR
 | | バージョン | 用途・依存 |
 |---|---|---|
 | Ruby | 4.1.0 | - |
-| Rails | 8.2.0.alpha [`8358db3`](https://github.com/rails/rails/commit/8358db30ebe72d09b6ac878a0f28ef06fb1e1228)  | - |
+| Rails | 8.2.0.alpha [`8358db3`](https://github.com/rails/rails/commit/8358db30ebe72d09b6ac878a0f28ef06fb1e1228) | アプリを Ractor で動かすのに必要な `Rails::Application#ractorize!` が未リリースのため、開発版を使用 |
 | biryani | 0.0.18 | HTTP/2 サーバー |
 | Rack | [`9ea4721`](https://github.com/rack/rack/commit/9ea4721aa55ca62e02f2083ffa1e3a1a2cea730e) | Rails を Ractor で動かすのに必要な `rack/ractorize` が未リリースのため、開発版を使用 |
 | sqlite3 | 2.11.0 | データベース（SQLite）の gem |
